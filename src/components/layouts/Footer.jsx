@@ -13,7 +13,7 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="relative overflow-hidden bg-[#1B1035] text-white">
+    <footer className="relative overflow-hidden bg-[#1B1035] text-white"> 
 
       {/* Top Gradient Border */}
       <div className="h-[3px] w-full bg-gradient-to-r from-[#A855F7] via-[#FFD43B] to-[#67E8F9]" />
