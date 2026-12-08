@@ -1,8 +1,12 @@
 import React from 'react'
+import AboutBanner from "./AboutBanner";
+
 
 const About = () => {
   return (
-    <div>About</div>
+    <div>
+      <AboutBanner/>
+    </div>
   )
 }
 
