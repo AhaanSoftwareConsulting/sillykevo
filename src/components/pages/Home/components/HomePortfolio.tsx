@@ -1,15 +1,5 @@
 import { useState, useCallback, useMemo, type CSSProperties } from "react";
 import Lightbox from "@/components/pages/Portfolio/Lightbox";
-import birthDayImg from "@/assets/magical-birthday-party.webp";
-import ballonDecoration from "@/assets/balloon-decorations.jpg";
-import colourfulCelebrations from "@/assets/colourful-celebreation.jpg";
-import specialMoments from "@/assets/child_magician.png"
-import birthdayCelebrations from "@/assets/facepinneist.jpg"
-import wonderfulParty from "@/assets/4_magic.jpg"
-import magicaDecoration from "@/assets/5_magic.jpg"
-import unforgatbaleCelebration from "@/assets/3_magic.jpg"
-import beautifulCelebrations from "@/assets/strolling.jpg"
-/* ───────────── Exact Bebas / Headline Glyphs ───────────── */
 
 const DISPLAY = {
   fontFamily:
@@ -65,26 +55,21 @@ function Word({ text, outline = false }: { text: string; outline?: boolean }) {
   );
 }
 
-/* ───────────── Left-Aligned Header ───────────── */
-
 function PortfolioHeader() {
   const size = "text-3xl leading-none tracking-wide sm:text-4xl lg:text-5xl";
   return (
-    <div className="mb-12 text-left">
-      <p className="mb-3 inline-flex items-center gap-2 font-display text-sm font-semibold uppercase tracking-[.25em] text-cyan">
+    <div className="mb-8 text-left">
+      <p className="mb-2 inline-flex items-center gap-2 font-display text-sm font-semibold uppercase tracking-[.25em] text-cyan">
         <Spark className="hero-twinkle h-3.5 w-3.5 text-cyan" /> MOMENTS IN ACTION
       </p>
       <h2 aria-label="Moments That Sparkle" className="font-normal uppercase" style={DISPLAY}>
         <span aria-hidden="true" className={`inline-flex flex-wrap items-baseline gap-x-3 sm:gap-x-4 ${size}`}>
-          {/* MOMENTS: white outline with special 'O' */}
           <span className="text-transparent" style={{ WebkitTextStroke: "2px rgba(255,255,255,.9)" }}>
             <Word text="MOMENTS" outline />
           </span>
-          {/* THAT: solid gold */}
           <span className="text-gold">
             <Word text="THAT" />
           </span>
-          {/* SPARKLE: solid white + cyan sparkle */}
           <span className="text-white">
             <Word text="SPARKLE" />
             <Spark className="hero-twinkle relative -top-[.42em] ml-2 inline-block h-[.34em] w-[.34em] align-baseline text-cyan sm:ml-3" />
@@ -95,27 +80,27 @@ function PortfolioHeader() {
   );
 }
 
-/* ───────────── Clean Torn/Deckle Edge Clip Path ───────────── */
+/* ───────────── Balanced Safe-Corner Painted Mask (Prevents clipping bottom buttons) ───────────── */
 
 function PaintedMaskSvgDef() {
   return (
-    <svg width="0" height="0" className="absolute pointer-events-none" aria-hidden="true">
+    <svg width="0" height="0" className="pointer-events-none absolute" aria-hidden="true">
       <defs>
         <clipPath id="paintedEdgeMask" clipPathUnits="objectBoundingBox">
           <path
             d="
-              M 0.04,0.03
-              C 0.15,0.01 0.28,0.04 0.42,0.02
-              C 0.55,0.00 0.70,0.03 0.82,0.01
-              C 0.92,0.02 0.96,0.04 0.97,0.08
-              C 0.99,0.18 0.96,0.30 0.98,0.45
-              C 0.96,0.58 0.99,0.72 0.97,0.85
-              C 0.96,0.94 0.92,0.97 0.86,0.98
-              C 0.72,0.99 0.58,0.96 0.45,0.99
-              C 0.30,0.97 0.16,0.99 0.05,0.96
-              C 0.01,0.92 0.03,0.85 0.02,0.72
-              C 0.04,0.58 0.01,0.44 0.03,0.30
-              C 0.01,0.18 0.03,0.08 0.04,0.03 Z
+              M 0.025,0.025
+              C 0.16,0.008 0.30,0.028 0.45,0.012
+              C 0.60,0.004 0.75,0.024 0.88,0.010
+              C 0.95,0.015 0.975,0.03 0.982,0.06
+              C 0.995,0.18 0.978,0.32 0.992,0.48
+              C 0.978,0.64 0.995,0.78 0.982,0.92
+              C 0.975,0.965 0.95,0.982 0.89,0.988
+              C 0.75,0.996 0.60,0.976 0.45,0.992
+              C 0.30,0.976 0.16,0.994 0.04,0.982
+              C 0.015,0.965 0.022,0.91 0.014,0.78
+              C 0.028,0.62 0.008,0.46 0.022,0.30
+              C 0.008,0.16 0.018,0.06 0.025,0.025 Z
             "
           />
         </clipPath>
@@ -123,8 +108,6 @@ function PaintedMaskSvgDef() {
     </svg>
   );
 }
-
-/* ───────────── Gallery Data (Bento Layout) ───────────── */
 
 interface GalleryCard {
   id: string;
@@ -137,26 +120,25 @@ interface GalleryCard {
 }
 
 const GALLERY_ITEMS: GalleryCard[] = [
-  // 1 Large Hero Card (Left)
   {
     id: "magical-birthday-party",
     badge: "MAGIC SHOWS",
     title: "Magical Birthday Party",
     subtitle: "Discover the magic ✨",
     image:
-      birthDayImg,
+      "https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?auto=format&fit=crop&w=1000&q=80",
     spanClass: "lg:col-span-6 lg:row-span-2",
-    heightClass: "h-[360px] sm:h-[440px] lg:h-full min-h-[440px] lg:min-h-[520px]",
+    heightClass: "h-[340px] sm:h-[400px] lg:h-full min-h-[420px]",
   },
-  // Top 2 Right Cards
   {
     id: "balloon-decorations",
     badge: "BALLOON ART",
     title: "Beautiful Balloon Decorations",
     subtitle: "Discover the magic ✨",
-    image:ballonDecoration,
+    image:
+      "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80",
     spanClass: "lg:col-span-3 lg:row-span-1",
-    heightClass: "h-[230px] sm:h-[245px]",
+    heightClass: "h-[205px] sm:h-[215px]",
   },
   {
     id: "colorful-celebrations",
@@ -164,70 +146,71 @@ const GALLERY_ITEMS: GalleryCard[] = [
     title: "Colorful Celebrations",
     subtitle: "Discover the magic ✨",
     image:
-      colourfulCelebrations,
+      "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
     spanClass: "lg:col-span-3 lg:row-span-1",
-    heightClass: "h-[230px] sm:h-[245px]",
+    heightClass: "h-[205px] sm:h-[215px]",
   },
-  // Mid 2 Right Cards
   {
     id: "special-moments",
     badge: "CELEBRATIONS",
     title: "Special Moments",
     subtitle: "Discover the magic ✨",
-    image:specialMoments,
+    image:
+      "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80",
     spanClass: "lg:col-span-3 lg:row-span-1",
-    heightClass: "h-[250px] sm:h-[265px]",
+    heightClass: "h-[205px] sm:h-[215px]",
   },
   {
     id: "kids-birthday-celebration",
     badge: "BIRTHDAY PARTIES",
     title: "Kids Birthday Celebration",
     subtitle: "Discover the magic ✨",
-    image:birthdayCelebrations,
+    image:
+      "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=800&q=80",
     spanClass: "lg:col-span-3 lg:row-span-1",
-    heightClass: "h-[250px] sm:h-[265px]",
+    heightClass: "h-[205px] sm:h-[215px]",
   },
-  // Bottom 4 Cards
   {
     id: "wonderful-party-moments",
     badge: "EVENTS",
     title: "Wonderful Party Moments",
     subtitle: "Discover the magic ✨",
     image:
-      wonderfulParty,
+      "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=800&q=80",
     spanClass: "lg:col-span-3",
-    heightClass: "h-[200px] sm:h-[215px]",
+    heightClass: "h-[195px] sm:h-[205px]",
   },
   {
     id: "magical-decorations",
     badge: "DECORATIONS",
     title: "Magical Decorations",
     subtitle: "Discover the magic ✨",
-    image:magicaDecoration,
+    image:
+      "https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=800&q=80",
     spanClass: "lg:col-span-3",
-    heightClass: "h-[200px] sm:h-[215px]",
+    heightClass: "h-[195px] sm:h-[205px]",
   },
   {
     id: "unforgettable-celebrations",
     badge: "CELEBRATIONS",
     title: "Unforgettable Celebrations",
     subtitle: "Discover the magic ✨",
-    image:unforgatbaleCelebration,
+    image:
+      "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80",
     spanClass: "lg:col-span-3",
-    heightClass: "h-[200px] sm:h-[215px]",
+    heightClass: "h-[195px] sm:h-[205px]",
   },
   {
     id: "beautiful-celebrations",
     badge: "CELEBRATIONS",
     title: "Beautiful Celebrations",
     subtitle: "Discover the magic ✨",
-    image:beautifulCelebrations,
+    image:
+      "https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?auto=format&fit=crop&w=800&q=80",
     spanClass: "lg:col-span-3",
-    heightClass: "h-[200px] sm:h-[215px]",
+    heightClass: "h-[195px] sm:h-[205px]",
   },
 ];
-
-/* ───────────── Main Showcase Component ───────────── */
 
 export default function HomePortfolio() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -246,11 +229,9 @@ export default function HomePortfolio() {
   const closeLightbox = useCallback(() => setOpenIndex(null), []);
 
   return (
-    <section className="relative overflow-hidden bg-[#100b24] py-20 text-white">
-      {/* SVG Clip Path */}
+    <section className="relative overflow-hidden bg-[#100b24] py-12 text-white lg:py-14">
       <PaintedMaskSvgDef />
 
-      {/* Subtle ambient lighting */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-20"
@@ -260,12 +241,11 @@ export default function HomePortfolio() {
         }}
       />
 
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        {/* Left Header */}
+      <div className="relative mx-auto max-w-6xl px-5">
         <PortfolioHeader />
 
-        {/* Bento Grid */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12 sm:gap-5">
+        {/* Tighter gap-3.5 / sm:gap-4 */}
+        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-12 sm:gap-4">
           {GALLERY_ITEMS.map((item, idx) => (
             <div
               key={item.id}
@@ -275,15 +255,13 @@ export default function HomePortfolio() {
                 filter: "drop-shadow(0 10px 18px rgba(0,0,0,0.45))",
               }}
             >
-              {/* Painted edge container */}
               <div
-                className="relative h-full w-full overflow-hidden"
+                className="relative h-full w-full overflow-hidden bg-black"
                 style={{
                   clipPath: "url(#paintedEdgeMask)",
                   WebkitClipPath: "url(#paintedEdgeMask)",
                 }}
               >
-                {/* Background Photo */}
                 <img
                   src={item.image}
                   alt={item.title}
@@ -291,36 +269,36 @@ export default function HomePortfolio() {
                   className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                 />
 
-                {/* Light bottom vignette */}
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-80 transition-opacity duration-300 group-hover:opacity-60" />
+                {/* Stronger bottom gradient so text & gold button always pop clearly */}
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
 
                 {/* Top Badge */}
                 <div className="pointer-events-none absolute left-4 top-4 z-10">
-                  <span className="inline-flex items-center rounded-full border border-white/20 bg-black/40 px-3 py-0.5 text-[10px] font-semibold tracking-wider text-gold backdrop-blur-sm">
+                  <span className="inline-flex items-center rounded-full border border-white/20 bg-black/50 px-3 py-0.5 text-[10px] font-semibold tracking-wider text-gold backdrop-blur-sm">
                     {item.badge}
                   </span>
                 </div>
 
-                {/* Bottom Info & Arrow */}
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-end justify-between p-4">
-                  <div className="pr-2">
+                {/* Bottom Info & Arrow (Safe inward padding p-5 so clipPath never clips it) */}
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-end justify-between p-5">
+                  <div className="pr-3">
                     <h3 className="font-display text-base font-bold tracking-tight text-white sm:text-lg">
                       {item.title}
                     </h3>
-                    <p className="mt-0.5 text-[11px] text-white/70">
+                    <p className="mt-0.5 text-xs text-white/80">
                       {item.subtitle}
                     </p>
                   </div>
 
-                  <div className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gold text-[#1d1630] shadow transition-transform duration-300 group-hover:scale-110">
+                  <div className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#fed700] text-[#100b24] shadow-[0_4px_12px_rgba(254,215,0,0.45)] transition-transform duration-300 group-hover:scale-110">
                     <svg
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
-                      strokeWidth="2.4"
+                      strokeWidth="2.5"
                       strokeLinecap="round"
                       strokeLinejoin="round"
-                      className="h-3.5 w-3.5"
+                      className="h-4 w-4"
                     >
                       <line x1="7" y1="17" x2="17" y2="7" />
                       <polyline points="7 7 17 7 17 17" />
@@ -333,7 +311,6 @@ export default function HomePortfolio() {
         </div>
       </div>
 
-      {/* Fullscreen Lightbox */}
       {openIndex !== null && lightboxItems[openIndex] && (
         <Lightbox
           items={lightboxItems}
