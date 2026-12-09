@@ -1,14 +1,15 @@
-import { useState, useCallback, useMemo, type CSSProperties } from "react";
-import Lightbox from "@/components/pages/Portfolio/Lightbox";
-import child_magician from "../../../../assets/child_magician.png";
-import balloon_artists from "../../../../assets/balloon-artists.png";
-import magical from "../../../../assets/magical.jpg";
-import halloween from "../../../../assets/halloween.jpeg";
-import party from "../../../../assets/party.jpg";
-import visual_storytellers from "../../../../assets/visual-storytellers.png";
-import facepainters from "../../../../assets/facepainters.png";
-import strolling_magic from "../../../../assets/strolling-magic.png";
-import party_characters from "../../../../assets/party-characters.png";
+import { useState, useRef, type CSSProperties } from "react";
+import { Link } from "react-router-dom";
+import child_magician from "@/assets/child_magician.png";
+import balloon_artists from "@/assets/balloon-artists.png";
+import magical from "@/assets/magical.jpg";
+import halloween from "@/assets/halloween.jpeg";
+import party from "@/assets/party.jpg";
+import visual_storytellers from "@/assets/visual-storytellers.png";
+import facepainters from "@/assets/facepainters.png";
+import strolling_magic from "@/assets/strolling-magic.png";
+import party_characters from "@/assets/party-characters.png";
+
 const DISPLAY = {
   fontFamily:
     "'Bebas Neue', 'Oswald', 'Anton', Impact, 'Arial Narrow Bold', sans-serif",
@@ -88,7 +89,7 @@ function PortfolioHeader() {
   );
 }
 
-/* ───────────── Balanced Safe-Corner Painted Mask (Prevents clipping bottom buttons) ───────────── */
+/* ───────────── Balanced Safe-Corner Painted Mask ───────────── */
 
 function PaintedMaskSvgDef() {
   return (
@@ -119,120 +120,245 @@ function PaintedMaskSvgDef() {
 
 interface GalleryCard {
   id: string;
+  serviceSlug: string;
   badge: string;
   title: string;
   subtitle: string;
   image: string;
-  spanClass: string;
-  heightClass: string;
+  /** Tablet (md) + Desktop (lg) responsive bento positioning */
+  layoutClass: string;
 }
 
 const GALLERY_ITEMS: GalleryCard[] = [
+  // ─── BLOCK 1: Tablet Left 1 Tall Image | Tablet Right 2 Stacked Images ───
   {
     id: "magical-birthday-party",
+    serviceSlug: "magicians",
     badge: "MAGIC SHOWS",
     title: "Magical Birthday Party",
-    subtitle: "Discover the magic ✨",
-    image:
-      child_magician,
-    spanClass: "lg:col-span-6 lg:row-span-2",
-    heightClass: "h-[340px] sm:h-[400px] lg:h-full min-h-[420px]",
+    subtitle: "Explore Magic Shows ✨",
+    image: child_magician,
+    layoutClass:
+      "md:col-span-6 md:row-span-2 md:h-full md:min-h-[430px] lg:col-span-6 lg:row-span-2 lg:min-h-[445px]",
   },
   {
     id: "balloon-decorations",
+    serviceSlug: "balloon-artists",
     badge: "BALLOON ART",
     title: "Beautiful Balloon Decorations",
-    subtitle: "Discover the magic ✨",
-    image:balloon_artists,
-    spanClass: "lg:col-span-3 lg:row-span-1",
-    heightClass: "h-[205px] sm:h-[215px]",
+    subtitle: "Explore Balloon Art ✨",
+    image: balloon_artists,
+    layoutClass: "md:col-span-6 md:row-span-1 md:h-[208px] lg:col-span-3 lg:h-[215px]",
   },
   {
     id: "colorful-celebrations",
-    badge: "EVENTS",
+    serviceSlug: "clowns-and-caricature-artists",
+    badge: "COMEDY & CLOWNS",
     title: "Colorful Celebrations",
-    subtitle: "Discover the magic ✨",
-    image:magical,
-    spanClass: "lg:col-span-3 lg:row-span-1",
-    heightClass: "h-[205px] sm:h-[215px]",
+    subtitle: "Explore Clowns & Comedy ✨",
+    image: magical,
+    layoutClass: "md:col-span-6 md:row-span-1 md:h-[208px] lg:col-span-3 lg:h-[215px]",
   },
+
+  // ─── BLOCK 2 (OPPOSITE ON TABLET): Tablet Left 2 Stacked Images | Tablet Right 1 Tall Image ───
   {
     id: "special-moments",
-    badge: "CELEBRATIONS",
+    serviceSlug: "facepainters",
+    badge: "FACE ARTISTRY",
     title: "Special Moments",
-    subtitle: "Discover the magic ✨",
-    image:facepainters,
-    spanClass: "lg:col-span-3 lg:row-span-1",
-    heightClass: "h-[205px] sm:h-[215px]",
+    subtitle: "Explore Facepainters ✨",
+    image: facepainters,
+    layoutClass:
+      "md:col-span-6 md:col-start-1 md:row-start-3 md:h-[208px] lg:col-span-3 lg:col-start-auto lg:row-start-auto lg:h-[215px]",
   },
   {
     id: "kids-birthday-celebration",
+    serviceSlug: "magicians",
     badge: "BIRTHDAY PARTIES",
     title: "Kids Birthday Celebration",
-    subtitle: "Discover the magic ✨",
-    image:party,
-    spanClass: "lg:col-span-3 lg:row-span-1",
-    heightClass: "h-[205px] sm:h-[215px]",
+    subtitle: "Explore Kids Magic ✨",
+    image: party,
+    layoutClass:
+      "md:col-span-6 md:col-start-1 md:row-start-4 md:h-[208px] lg:col-span-3 lg:col-start-auto lg:row-start-auto lg:h-[215px]",
   },
   {
     id: "wonderful-party-moments",
-    badge: "EVENTS",
+    serviceSlug: "party-characters",
+    badge: "THEME EVENTS",
     title: "Wonderful Party Moments",
-    subtitle: "Discover the magic ✨",
-    image:halloween,
-    spanClass: "lg:col-span-3",
-    heightClass: "h-[195px] sm:h-[205px]",
+    subtitle: "Explore Party Characters ✨",
+    image: halloween,
+    layoutClass:
+      "md:col-span-6 md:col-start-7 md:row-start-3 md:row-span-2 md:h-full md:min-h-[430px] lg:col-span-3 lg:col-start-auto lg:row-start-auto lg:row-span-1 lg:min-h-0 lg:h-[205px]",
   },
+
+  // ─── BLOCK 3: Bottom Trio on Tablet / Remaining Row on Desktop ───
   {
     id: "magical-decorations",
-    badge: "DECORATIONS",
+    serviceSlug: "visual-storytellers",
+    badge: "STORYTELLING",
     title: "Magical Decorations",
-    subtitle: "Discover the magic ✨",
-    image:visual_storytellers,
-    spanClass: "lg:col-span-3",
-    heightClass: "h-[195px] sm:h-[205px]",
+    subtitle: "Explore Visual Storytelling ✨",
+    image: visual_storytellers,
+    layoutClass: "md:col-span-4 md:h-[200px] lg:col-span-3 lg:h-[205px]",
   },
   {
     id: "unforgettable-celebrations",
-    badge: "CELEBRATIONS",
+    serviceSlug: "strolling-close-up-magic",
+    badge: "CLOSE-UP MAGIC",
     title: "Unforgettable Celebrations",
-    subtitle: "Discover the magic ✨",
-    image:
-      strolling_magic,
-    spanClass: "lg:col-span-3",
-    heightClass: "h-[195px] sm:h-[205px]",
+    subtitle: "Explore Strolling Magic ✨",
+    image: strolling_magic,
+    layoutClass: "md:col-span-4 md:h-[200px] lg:col-span-3 lg:h-[205px]",
   },
   {
     id: "beautiful-celebrations",
-    badge: "CELEBRATIONS",
+    serviceSlug: "party-characters",
+    badge: "SUPERHEROES",
     title: "Beautiful Celebrations",
-    subtitle: "Discover the magic ✨",
-    image:
-      party_characters,
-    spanClass: "lg:col-span-3",
-    heightClass: "h-[195px] sm:h-[205px]",
+    subtitle: "Explore Party Characters ✨",
+    image: party_characters,
+    layoutClass: "md:col-span-4 md:h-[200px] lg:col-span-3 lg:h-[205px]",
   },
 ];
 
-export default function HomePortfolio() {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
+/* ───────────── Unique Mobile Spotlight Stage + Interactive Filmstrip ───────────── */
 
-  const lightboxItems = useMemo(
-    () =>
-      GALLERY_ITEMS.map((item) => ({
-        id: item.id,
-        title: item.title,
-        category: item.badge,
-        src: item.image,
-      })),
-    []
+function MobilePortfolioStage() {
+  const [activeIdx, setActiveIdx] = useState(0);
+  const touchStartX = useRef<number | null>(null);
+
+  const count = GALLERY_ITEMS.length;
+  const activeItem = GALLERY_ITEMS[activeIdx];
+
+  const goNext = () => setActiveIdx((prev) => (prev + 1) % count);
+  const goPrev = () => setActiveIdx((prev) => (prev - 1 + count) % count);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null) return;
+    const dx = touchStartX.current - e.changedTouches[0].clientX;
+    if (Math.abs(dx) > 36) {
+      if (dx > 0) goNext();
+      else goPrev();
+    }
+    touchStartX.current = null;
+  };
+
+  return (
+    <div className="md:hidden">
+      {/* Main Painted Spotlight Stage Card (Swipeable + Direct Redirect to Service Details) */}
+      <div
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        className="relative"
+        style={{ filter: "drop-shadow(0 14px 26px rgba(0,0,0,0.65))" }}
+      >
+        <Link
+          to={`/service/${activeItem.serviceSlug}`}
+          className="group relative block h-[360px] w-full overflow-hidden bg-black"
+          style={{
+            clipPath: "url(#paintedEdgeMask)",
+            WebkitClipPath: "url(#paintedEdgeMask)",
+          }}
+        >
+          <img
+            key={activeItem.id}
+            src={activeItem.image}
+            alt={activeItem.title}
+            className="h-full w-full object-cover transition-transform duration-500 ease-out group-active:scale-105"
+          />
+
+          {/* Theatrical Vignette */}
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b071a]/95 via-[#0b071a]/25 to-black/25" />
+
+          {/* Top Bar: Category Pill + Stage Counter */}
+          <div className="pointer-events-none absolute inset-x-4 top-4 z-10 flex items-center justify-between">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-black/60 px-3 py-1 text-[10px] font-bold tracking-wider text-gold backdrop-blur-md">
+              <Spark className="h-2.5 w-2.5 text-cyan" />
+              {activeItem.badge}
+            </span>
+            <span className="rounded-full border border-white/15 bg-black/50 px-2.5 py-0.5 font-display text-xs tracking-widest text-white/85 backdrop-blur-md">
+              0{activeIdx + 1} / 0{count}
+            </span>
+          </div>
+
+          {/* Bottom Content + Redirect CTA */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-end justify-between p-5">
+            <div className="pr-3">
+              <h3 className="font-display text-2xl font-bold tracking-tight text-white">
+                {activeItem.title}
+              </h3>
+              <p className="mt-1 inline-flex items-center gap-1.5 text-xs font-medium text-cyan">
+                <span>{activeItem.subtitle}</span>
+              </p>
+            </div>
+
+            <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#fed700] text-[#100b24] shadow-[0_4px_14px_rgba(254,215,0,0.5)]">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-4 w-4"
+              >
+                <line x1="7" y1="17" x2="17" y2="7" />
+                <polyline points="7 7 17 7 17 17" />
+              </svg>
+            </div>
+          </div>
+        </Link>
+      </div>
+
+      {/* Interactive Filmstrip Thumbnail Selector */}
+      <div className="mt-4 flex items-center gap-2.5 overflow-x-auto pb-2 no-scrollbar">
+        {GALLERY_ITEMS.map((item, idx) => {
+          const isSelected = idx === activeIdx;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setActiveIdx(idx)}
+              aria-label={`Preview ${item.title}`}
+              className={`relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl border-2 transition-all duration-300 ${
+                isSelected
+                  ? "scale-105 border-[#fed700] shadow-[0_0_14px_rgba(254,215,0,0.45)]"
+                  : "border-white/15 opacity-55 hover:opacity-90"
+              }`}
+            >
+              <img
+                src={item.image}
+                alt=""
+                loading="lazy"
+                className="h-full w-full object-cover"
+              />
+              {isSelected && (
+                <span className="absolute inset-0 ring-1 ring-inset ring-white/40" />
+              )}
+            </button>
+          );
+        })}
+      </div>
+    </div>
   );
+}
 
-  const closeLightbox = useCallback(() => setOpenIndex(null), []);
+/* ───────────── Main Component ───────────── */
 
+export default function HomePortfolio() {
   return (
     <section className="relative overflow-hidden bg-[#100b24] py-12 text-white lg:py-14">
       <PaintedMaskSvgDef />
+
+      <style>{`
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      `}</style>
 
       <div
         aria-hidden="true"
@@ -246,13 +372,16 @@ export default function HomePortfolio() {
       <div className="relative mx-auto max-w-6xl px-5">
         <PortfolioHeader />
 
-        {/* Tighter gap-3.5 / sm:gap-4 */}
-        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-12 sm:gap-4">
-          {GALLERY_ITEMS.map((item, idx) => (
-            <div
+        {/* Mobile (< md): Unique Spotlight Stage + Filmstrip Thumbnail Switcher */}
+        <MobilePortfolioStage />
+
+        {/* Tablet (md: Left-1/Right-2 then Opposite Left-2/Right-1) & Desktop (lg: 12-Col Bento) */}
+        <div className="hidden gap-4 md:grid md:grid-cols-12">
+          {GALLERY_ITEMS.map((item) => (
+            <Link
               key={item.id}
-              onClick={() => setOpenIndex(idx)}
-              className={`group relative cursor-pointer transition-transform duration-300 hover:-translate-y-1 ${item.spanClass} ${item.heightClass}`}
+              to={`/service/${item.serviceSlug}`}
+              className={`group relative block cursor-pointer transition-transform duration-300 hover:-translate-y-1 ${item.layoutClass}`}
               style={{
                 filter: "drop-shadow(0 10px 18px rgba(0,0,0,0.45))",
               }}
@@ -271,7 +400,7 @@ export default function HomePortfolio() {
                   className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                 />
 
-                {/* Stronger bottom gradient so text & gold button always pop clearly */}
+                {/* Bottom Gradient */}
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
 
                 {/* Top Badge */}
@@ -281,7 +410,7 @@ export default function HomePortfolio() {
                   </span>
                 </div>
 
-                {/* Bottom Info & Arrow (Safe inward padding p-5 so clipPath never clips it) */}
+                {/* Bottom Info & Redirect Arrow */}
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-end justify-between p-5">
                   <div className="pr-3">
                     <h3 className="font-display text-base font-bold tracking-tight text-white sm:text-lg">
@@ -308,19 +437,10 @@ export default function HomePortfolio() {
                   </div>
                 </div>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </div>
-
-      {openIndex !== null && lightboxItems[openIndex] && (
-        <Lightbox
-          items={lightboxItems}
-          index={openIndex}
-          onClose={closeLightbox}
-          onChange={setOpenIndex}
-        />
-      )}
     </section>
   );
 }
