@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import magicians from "@/assets/abut_img.png";
+import magicians from "@/assets/abut_img.jpg";
 const DISPLAY = {
   fontFamily:
     "'Bebas Neue', 'Oswald', 'Anton', Impact, 'Arial Narrow Bold', sans-serif",
