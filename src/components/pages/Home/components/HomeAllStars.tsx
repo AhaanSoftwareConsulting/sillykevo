@@ -1,8 +1,6 @@
 import { useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
-import birthDayImg from "@/assets/about-bg.png";
 import magicians from "@/assets/abut_img.png"
-import beautifulCelebrations from "@/assets/4_magic.jpg"
 import facepainters from "../../../../assets/facepainters.png"
 import clowns from "../../../../assets/clowns.jpg"
 
