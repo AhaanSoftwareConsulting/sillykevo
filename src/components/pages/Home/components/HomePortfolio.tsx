@@ -1,6 +1,14 @@
 import { useState, useCallback, useMemo, type CSSProperties } from "react";
 import Lightbox from "@/components/pages/Portfolio/Lightbox";
-
+import child_magician from "../../../../assets/child_magician.png";
+import balloon_artists from "../../../../assets/balloon-artists.png";
+import magical from "../../../../assets/magical.jpg";
+import halloween from "../../../../assets/halloween.jpeg";
+import party from "../../../../assets/party.jpg";
+import visual_storytellers from "../../../../assets/visual-storytellers.png";
+import facepainters from "../../../../assets/facepainters.png";
+import strolling_magic from "../../../../assets/strolling-magic.png";
+import party_characters from "../../../../assets/party-characters.png";
 const DISPLAY = {
   fontFamily:
     "'Bebas Neue', 'Oswald', 'Anton', Impact, 'Arial Narrow Bold', sans-serif",
@@ -126,7 +134,7 @@ const GALLERY_ITEMS: GalleryCard[] = [
     title: "Magical Birthday Party",
     subtitle: "Discover the magic ✨",
     image:
-      "https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?auto=format&fit=crop&w=1000&q=80",
+      child_magician,
     spanClass: "lg:col-span-6 lg:row-span-2",
     heightClass: "h-[340px] sm:h-[400px] lg:h-full min-h-[420px]",
   },
@@ -135,8 +143,7 @@ const GALLERY_ITEMS: GalleryCard[] = [
     badge: "BALLOON ART",
     title: "Beautiful Balloon Decorations",
     subtitle: "Discover the magic ✨",
-    image:
-      "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80",
+    image:balloon_artists,
     spanClass: "lg:col-span-3 lg:row-span-1",
     heightClass: "h-[205px] sm:h-[215px]",
   },
@@ -145,8 +152,7 @@ const GALLERY_ITEMS: GalleryCard[] = [
     badge: "EVENTS",
     title: "Colorful Celebrations",
     subtitle: "Discover the magic ✨",
-    image:
-      "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
+    image:magical,
     spanClass: "lg:col-span-3 lg:row-span-1",
     heightClass: "h-[205px] sm:h-[215px]",
   },
@@ -155,8 +161,7 @@ const GALLERY_ITEMS: GalleryCard[] = [
     badge: "CELEBRATIONS",
     title: "Special Moments",
     subtitle: "Discover the magic ✨",
-    image:
-      "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80",
+    image:facepainters,
     spanClass: "lg:col-span-3 lg:row-span-1",
     heightClass: "h-[205px] sm:h-[215px]",
   },
@@ -165,8 +170,7 @@ const GALLERY_ITEMS: GalleryCard[] = [
     badge: "BIRTHDAY PARTIES",
     title: "Kids Birthday Celebration",
     subtitle: "Discover the magic ✨",
-    image:
-      "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=800&q=80",
+    image:party,
     spanClass: "lg:col-span-3 lg:row-span-1",
     heightClass: "h-[205px] sm:h-[215px]",
   },
@@ -175,8 +179,7 @@ const GALLERY_ITEMS: GalleryCard[] = [
     badge: "EVENTS",
     title: "Wonderful Party Moments",
     subtitle: "Discover the magic ✨",
-    image:
-      "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=800&q=80",
+    image:halloween,
     spanClass: "lg:col-span-3",
     heightClass: "h-[195px] sm:h-[205px]",
   },
@@ -185,8 +188,7 @@ const GALLERY_ITEMS: GalleryCard[] = [
     badge: "DECORATIONS",
     title: "Magical Decorations",
     subtitle: "Discover the magic ✨",
-    image:
-      "https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=800&q=80",
+    image:visual_storytellers,
     spanClass: "lg:col-span-3",
     heightClass: "h-[195px] sm:h-[205px]",
   },
@@ -196,7 +198,7 @@ const GALLERY_ITEMS: GalleryCard[] = [
     title: "Unforgettable Celebrations",
     subtitle: "Discover the magic ✨",
     image:
-      "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80",
+      strolling_magic,
     spanClass: "lg:col-span-3",
     heightClass: "h-[195px] sm:h-[205px]",
   },
@@ -206,7 +208,7 @@ const GALLERY_ITEMS: GalleryCard[] = [
     title: "Beautiful Celebrations",
     subtitle: "Discover the magic ✨",
     image:
-      "https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?auto=format&fit=crop&w=800&q=80",
+      party_characters,
     spanClass: "lg:col-span-3",
     heightClass: "h-[195px] sm:h-[205px]",
   },
