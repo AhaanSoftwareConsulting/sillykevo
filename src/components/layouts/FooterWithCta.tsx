@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import Icon, { type IconName } from "../common/Icon";
 import { NAV } from "@/data/site";
@@ -142,11 +142,11 @@ function ButtonPaintedMaskDef() {
 /* ───────────── Real Links & Contact Data ───────────── */
 
 const FEATURED_SERVICES = [
-  { label: "Magicians & Stage Shows", to: "/services" },
-  { label: "Balloon Artistry & Décor", to: "/services" },
-  { label: "Facepainting", to: "/services" },
-  { label: "Strolling Close-Up Magic", to: "/services" },
-  { label: "Kevo the Klown", to: "/services" },
+  { label: "Magicians & Stage Shows", to: "/service/magicians" },
+  { label: "Balloon Artistry & Décor", to: "/service/balloon-artists" },
+  { label: "Facepainting", to: "/service/facepainters" },
+  { label: "Strolling Close-Up Magic", to: "/service/strolling-close-up-magic" },
+  { label: "Kevo the Klown", to: "/service/clowns-and-caricature-artists" },
 ];
 
 const CONTACT_INFO: [IconName, string, string | null][] = [
@@ -155,12 +155,39 @@ const CONTACT_INFO: [IconName, string, string | null][] = [
   ["pin", "Overland Park, KS", null],
 ];
 
+type FooterSectionKey = "explore" | "entertainment" | "contact";
+
 export default function FooterWithCta() {
+  const [openSections, setOpenSections] = useState<Record<FooterSectionKey, boolean>>({
+    explore: false,
+    entertainment: false,
+    contact: false,
+  });
+
+  const toggleSection = (key: FooterSectionKey) => {
+    setOpenSections((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
+
   const ctaHeadlineSize = "text-3xl leading-none tracking-wide sm:text-4xl lg:text-5xl";
 
   return (
     <footer className="relative w-full overflow-hidden bg-[#100b24] text-white">
       <ButtonPaintedMaskDef />
+
+      {/* Sparkle Burst & Twinkle Keyframes for Mobile Dropdowns */}
+      <style>{`
+        @keyframes footer-sparkle-pop {
+          0% { transform: scale(0.7) rotate(0deg); }
+          50% { transform: scale(1.35) rotate(68deg); }
+          100% { transform: scale(1.1) rotate(45deg); }
+        }
+        .footer-sparkle-active {
+          animation: footer-sparkle-pop 0.45s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .footer-sparkle-active { animation: none; }
+        }
+      `}</style>
 
       {/* Theatrical Curtain Crest Transition */}
       <div className="relative w-full overflow-hidden leading-none">
@@ -187,7 +214,7 @@ export default function FooterWithCta() {
         <div className="mx-auto max-w-6xl">
           
           {/* ───────────── Compact Slim CTA Strip ───────────── */}
-          <div className="relative mb-14 overflow-hidden rounded-[24px] border border-gold/30 bg-gradient-to-r from-[#26174d] via-[#1f1342] to-[#26174d] px-6 py-6 shadow-[0_12px_30px_rgba(0,0,0,0.5)] sm:px-10 sm:py-7">
+          <div className="relative mb-12 overflow-hidden rounded-[24px] border border-gold/30 bg-gradient-to-r from-[#26174d] via-[#1f1342] to-[#26174d] px-6 py-6 shadow-[0_12px_30px_rgba(0,0,0,0.5)] sm:mb-14 sm:px-10 sm:py-7">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-cyan/15 blur-2xl"
@@ -203,7 +230,7 @@ export default function FooterWithCta() {
                   <Spark className="hero-twinkle h-3 w-3 text-cyan" /> Book Your Celebration
                 </p>
                 <h3 aria-label="Ready To Create Magic" className="font-normal uppercase" style={DISPLAY}>
-                  <span aria-hidden="true" className={`inline-flex flex-wrap items-baseline gap-x-2.5 ${ctaHeadlineSize}`}>
+                  <span aria-hidden="true" className={`inline-flex flex-wrap items-baseline justify-center gap-x-2.5 md:justify-start ${ctaHeadlineSize}`}>
                     <span className="text-transparent" style={{ WebkitTextStroke: "1.8px rgba(255,255,255,0.9)" }}>
                       <Word text="READY" outline />
                     </span>
@@ -240,11 +267,11 @@ export default function FooterWithCta() {
             </div>
           </div>
 
-          {/* ───────────── 4-Column Footer Content ───────────── */}
-          <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+          {/* ───────────── 4-Column Footer Content (Sparkle Accordions on Mobile) ───────────── */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-10 lg:grid-cols-12 lg:gap-8">
             
             {/* Col 1: Hero Logo + Stay in Touch */}
-            <div className="lg:col-span-4">
+            <div className="mb-4 sm:mb-0 lg:col-span-4">
               <Link to="/" aria-label="Silly Kevo Events" className="inline-block transition-transform duration-300 hover:opacity-95">
                 <BrandLogo scale="normal" />
               </Link>
@@ -273,71 +300,188 @@ export default function FooterWithCta() {
               </div>
             </div>
 
-            {/* Col 2: Navigation Pages (Synced directly with NAV) */}
-            <div className="lg:col-span-2">
-              <h4 className="mb-4 inline-flex items-center gap-2 text-base font-bold uppercase tracking-wider text-cyan" style={DISPLAY}>
-                <Spark className="h-3 w-3 text-gold" /> Explore
-              </h4>
-              <ul className="space-y-2.5 text-sm text-[#c3bdd8]">
-                {NAV.map((item) => (
-                  <li key={item.to}>
-                    <Link
-                      to={item.to}
-                      className="transition duration-200 hover:translate-x-1 hover:text-[#fed700]"
+            {/* Col 2: Navigation Pages (Mobile Sparkle Accordion) */}
+            <div className="rounded-2xl border border-white/10 bg-[#120b2b]/60 px-4 py-3 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 lg:col-span-2">
+              <button
+                type="button"
+                onClick={() => toggleSection("explore")}
+                aria-expanded={openSections.explore}
+                className="flex w-full items-center justify-between text-left sm:pointer-events-none sm:mb-4"
+              >
+                <span className="inline-flex items-center gap-2 text-base font-bold uppercase tracking-wider text-cyan" style={DISPLAY}>
+                  <Spark className="h-3 w-3 text-gold" /> Explore
+                </span>
+                {/* Mobile Sparkle Dropdown Trigger */}
+                <span
+                  aria-hidden="true"
+                  className={`relative grid h-7 w-7 place-items-center rounded-full border transition-all duration-300 sm:hidden ${
+                    openSections.explore
+                      ? "border-[#fed700] bg-[#fed700]/15 text-[#fed700] shadow-[0_0_12px_rgba(254,215,0,0.45)]"
+                      : "border-white/15 bg-white/5 text-cyan"
+                  }`}
+                >
+                  <Spark
+                    className={`h-3.5 w-3.5 transition-transform duration-300 ${
+                      openSections.explore ? "footer-sparkle-active" : ""
+                    }`}
+                  />
+                </span>
+              </button>
+
+              <div
+                className={`grid transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] sm:grid-rows-[1fr] sm:opacity-100 ${
+                  openSections.explore
+                    ? "mt-3 grid-rows-[1fr] opacity-100"
+                    : "grid-rows-[0fr] opacity-0 sm:mt-0"
+                }`}
+              >
+                <ul className="space-y-2.5 overflow-hidden text-sm text-[#c3bdd8]">
+                  {NAV.map((item, i) => (
+                    <li
+                      key={item.to}
+                      style={{
+                        transitionDelay: openSections.explore ? `${i * 40}ms` : "0ms",
+                      }}
+                      className={`transition-all duration-300 sm:translate-x-0 sm:opacity-100 ${
+                        openSections.explore ? "translate-x-0 opacity-100" : "-translate-x-2 opacity-0"
+                      }`}
                     >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+                      <Link
+                        to={item.to}
+                        className="inline-block py-0.5 transition duration-200 hover:translate-x-1 hover:text-[#fed700]"
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
 
-            {/* Col 3: Entertainment Services */}
-            <div className="lg:col-span-3">
-              <h4 className="mb-4 inline-flex items-center gap-2 text-base font-bold uppercase tracking-wider text-cyan" style={DISPLAY}>
-                <Spark className="h-3 w-3 text-gold" /> Entertainment
-              </h4>
-              <ul className="space-y-2.5 text-sm text-[#c3bdd8]">
-                {FEATURED_SERVICES.map((item) => (
-                  <li key={item.label}>
-                    <Link
-                      to={item.to}
-                      className="transition duration-200 hover:translate-x-1 hover:text-[#fed700]"
+            {/* Col 3: Entertainment Services (Mobile Sparkle Accordion) */}
+            <div className="rounded-2xl border border-white/10 bg-[#120b2b]/60 px-4 py-3 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 lg:col-span-3">
+              <button
+                type="button"
+                onClick={() => toggleSection("entertainment")}
+                aria-expanded={openSections.entertainment}
+                className="flex w-full items-center justify-between text-left sm:pointer-events-none sm:mb-4"
+              >
+                <span className="inline-flex items-center gap-2 text-base font-bold uppercase tracking-wider text-cyan" style={DISPLAY}>
+                  <Spark className="h-3 w-3 text-gold" /> Entertainment
+                </span>
+                {/* Mobile Sparkle Dropdown Trigger */}
+                <span
+                  aria-hidden="true"
+                  className={`relative grid h-7 w-7 place-items-center rounded-full border transition-all duration-300 sm:hidden ${
+                    openSections.entertainment
+                      ? "border-[#fed700] bg-[#fed700]/15 text-[#fed700] shadow-[0_0_12px_rgba(254,215,0,0.45)]"
+                      : "border-white/15 bg-white/5 text-cyan"
+                  }`}
+                >
+                  <Spark
+                    className={`h-3.5 w-3.5 transition-transform duration-300 ${
+                      openSections.entertainment ? "footer-sparkle-active" : ""
+                    }`}
+                  />
+                </span>
+              </button>
+
+              <div
+                className={`grid transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] sm:grid-rows-[1fr] sm:opacity-100 ${
+                  openSections.entertainment
+                    ? "mt-3 grid-rows-[1fr] opacity-100"
+                    : "grid-rows-[0fr] opacity-0 sm:mt-0"
+                }`}
+              >
+                <ul className="space-y-2.5 overflow-hidden text-sm text-[#c3bdd8]">
+                  {FEATURED_SERVICES.map((item, i) => (
+                    <li
+                      key={item.label}
+                      style={{
+                        transitionDelay: openSections.entertainment ? `${i * 40}ms` : "0ms",
+                      }}
+                      className={`transition-all duration-300 sm:translate-x-0 sm:opacity-100 ${
+                        openSections.entertainment ? "translate-x-0 opacity-100" : "-translate-x-2 opacity-0"
+                      }`}
                     >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+                      <Link
+                        to={item.to}
+                        className="inline-block py-0.5 transition duration-200 hover:translate-x-1 hover:text-[#fed700]"
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
 
-            {/* Col 4: Real Contact Info */}
-            <div className="lg:col-span-3">
-              <h4 className="mb-4 inline-flex items-center gap-2 text-base font-bold uppercase tracking-wider text-cyan" style={DISPLAY}>
-                <Spark className="h-3 w-3 text-gold" /> Contact
-              </h4>
-              <ul className="space-y-3 text-sm text-[#c3bdd8]">
-                {CONTACT_INFO.map(([ic, text, href]) => (
-                  <li key={text} className="flex items-start gap-2.5">
-                    <span className="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-white/5 text-[#fed700]">
-                      <Icon name={ic} className="h-3.5 w-3.5" />
-                    </span>
-                    {href ? (
-                      <a href={href} className="transition hover:text-[#fed700]">
-                        {text}
-                      </a>
-                    ) : (
-                      <span>{text}</span>
-                    )}
-                  </li>
-                ))}
-              </ul>
+            {/* Col 4: Real Contact Info (Mobile Sparkle Accordion) */}
+            <div className="rounded-2xl border border-white/10 bg-[#120b2b]/60 px-4 py-3 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 lg:col-span-3">
+              <button
+                type="button"
+                onClick={() => toggleSection("contact")}
+                aria-expanded={openSections.contact}
+                className="flex w-full items-center justify-between text-left sm:pointer-events-none sm:mb-4"
+              >
+                <span className="inline-flex items-center gap-2 text-base font-bold uppercase tracking-wider text-cyan" style={DISPLAY}>
+                  <Spark className="h-3 w-3 text-gold" /> Contact
+                </span>
+                {/* Mobile Sparkle Dropdown Trigger */}
+                <span
+                  aria-hidden="true"
+                  className={`relative grid h-7 w-7 place-items-center rounded-full border transition-all duration-300 sm:hidden ${
+                    openSections.contact
+                      ? "border-[#fed700] bg-[#fed700]/15 text-[#fed700] shadow-[0_0_12px_rgba(254,215,0,0.45)]"
+                      : "border-white/15 bg-white/5 text-cyan"
+                  }`}
+                >
+                  <Spark
+                    className={`h-3.5 w-3.5 transition-transform duration-300 ${
+                      openSections.contact ? "footer-sparkle-active" : ""
+                    }`}
+                  />
+                </span>
+              </button>
+
+              <div
+                className={`grid transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] sm:grid-rows-[1fr] sm:opacity-100 ${
+                  openSections.contact
+                    ? "mt-3 grid-rows-[1fr] opacity-100"
+                    : "grid-rows-[0fr] opacity-0 sm:mt-0"
+                }`}
+              >
+                <ul className="space-y-3 overflow-hidden text-sm text-[#c3bdd8]">
+                  {CONTACT_INFO.map(([ic, text, href], i) => (
+                    <li
+                      key={text}
+                      style={{
+                        transitionDelay: openSections.contact ? `${i * 45}ms` : "0ms",
+                      }}
+                      className={`flex items-start gap-2.5 transition-all duration-300 sm:translate-x-0 sm:opacity-100 ${
+                        openSections.contact ? "translate-x-0 opacity-100" : "-translate-x-2 opacity-0"
+                      }`}
+                    >
+                      <span className="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-white/5 text-[#fed700]">
+                        <Icon name={ic} className="h-3.5 w-3.5" />
+                      </span>
+                      {href ? (
+                        <a href={href} className="transition hover:text-[#fed700]">
+                          {text}
+                        </a>
+                      ) : (
+                        <span>{text}</span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
 
           </div>
 
           {/* ───────────── Dividerless Copyright Section ───────────── */}
-          <div className="mt-12 flex flex-col items-center justify-between gap-3 text-center sm:flex-row sm:text-left">
+          <div className="mt-10 flex flex-col items-center justify-between gap-3 text-center sm:mt-12 sm:flex-row sm:text-left">
             <p className="text-xs text-[#8e85ad]">
               © {new Date().getFullYear()} Silly Kevo Events. All rights reserved.
             </p>
