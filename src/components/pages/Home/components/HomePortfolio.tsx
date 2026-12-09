@@ -1,6 +1,14 @@
 import { useState, useCallback, useMemo, type CSSProperties } from "react";
 import Lightbox from "@/components/pages/Portfolio/Lightbox";
-
+import birthDayImg from "@/assets/magical-birthday-party.webp";
+import ballonDecoration from "@/assets/balloon-decorations.jpg";
+import colourfulCelebrations from "@/assets/colourful-celebreation.jpg";
+import specialMoments from "@/assets/child_magician.png"
+import birthdayCelebrations from "@/assets/facepinneist.jpg"
+import wonderfulParty from "@/assets/4_magic.jpg"
+import magicaDecoration from "@/assets/5_magic.jpg"
+import unforgatbaleCelebration from "@/assets/3_magic.jpg"
+import beautifulCelebrations from "@/assets/strolling.jpg"
 /* ───────────── Exact Bebas / Headline Glyphs ───────────── */
 
 const DISPLAY = {
@@ -136,7 +144,7 @@ const GALLERY_ITEMS: GalleryCard[] = [
     title: "Magical Birthday Party",
     subtitle: "Discover the magic ✨",
     image:
-      "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80",
+      birthDayImg,
     spanClass: "lg:col-span-6 lg:row-span-2",
     heightClass: "h-[360px] sm:h-[440px] lg:h-full min-h-[440px] lg:min-h-[520px]",
   },
@@ -146,8 +154,7 @@ const GALLERY_ITEMS: GalleryCard[] = [
     badge: "BALLOON ART",
     title: "Beautiful Balloon Decorations",
     subtitle: "Discover the magic ✨",
-    image:
-      "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80",
+    image:ballonDecoration,
     spanClass: "lg:col-span-3 lg:row-span-1",
     heightClass: "h-[230px] sm:h-[245px]",
   },
@@ -157,7 +164,7 @@ const GALLERY_ITEMS: GalleryCard[] = [
     title: "Colorful Celebrations",
     subtitle: "Discover the magic ✨",
     image:
-      "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
+      colourfulCelebrations,
     spanClass: "lg:col-span-3 lg:row-span-1",
     heightClass: "h-[230px] sm:h-[245px]",
   },
@@ -167,8 +174,7 @@ const GALLERY_ITEMS: GalleryCard[] = [
     badge: "CELEBRATIONS",
     title: "Special Moments",
     subtitle: "Discover the magic ✨",
-    image:
-      "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80",
+    image:specialMoments,
     spanClass: "lg:col-span-3 lg:row-span-1",
     heightClass: "h-[250px] sm:h-[265px]",
   },
@@ -177,8 +183,7 @@ const GALLERY_ITEMS: GalleryCard[] = [
     badge: "BIRTHDAY PARTIES",
     title: "Kids Birthday Celebration",
     subtitle: "Discover the magic ✨",
-    image:
-      "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=800&q=80",
+    image:birthdayCelebrations,
     spanClass: "lg:col-span-3 lg:row-span-1",
     heightClass: "h-[250px] sm:h-[265px]",
   },
@@ -189,7 +194,7 @@ const GALLERY_ITEMS: GalleryCard[] = [
     title: "Wonderful Party Moments",
     subtitle: "Discover the magic ✨",
     image:
-      "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=800&q=80",
+      wonderfulParty,
     spanClass: "lg:col-span-3",
     heightClass: "h-[200px] sm:h-[215px]",
   },
@@ -198,8 +203,7 @@ const GALLERY_ITEMS: GalleryCard[] = [
     badge: "DECORATIONS",
     title: "Magical Decorations",
     subtitle: "Discover the magic ✨",
-    image:
-      "https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=800&q=80",
+    image:magicaDecoration,
     spanClass: "lg:col-span-3",
     heightClass: "h-[200px] sm:h-[215px]",
   },
@@ -208,8 +212,7 @@ const GALLERY_ITEMS: GalleryCard[] = [
     badge: "CELEBRATIONS",
     title: "Unforgettable Celebrations",
     subtitle: "Discover the magic ✨",
-    image:
-      "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80",
+    image:unforgatbaleCelebration,
     spanClass: "lg:col-span-3",
     heightClass: "h-[200px] sm:h-[215px]",
   },
@@ -218,8 +221,7 @@ const GALLERY_ITEMS: GalleryCard[] = [
     badge: "CELEBRATIONS",
     title: "Beautiful Celebrations",
     subtitle: "Discover the magic ✨",
-    image:
-      "https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?auto=format&fit=crop&w=800&q=80",
+    image:beautifulCelebrations,
     spanClass: "lg:col-span-3",
     heightClass: "h-[200px] sm:h-[215px]",
   },
